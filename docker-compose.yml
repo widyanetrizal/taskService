@@ -1,0 +1,29 @@
+# version: "3"
+services:
+  task-service:
+    build: .
+    container_name: task-service
+    ports:
+      - "4001:4001"
+    environment:
+      - DB_HOST=task-db
+      - DB_USER=root
+      - DB_PASSWORD=root
+      - DB_NAME=task_db
+      - RABBITMQ_HOST=amqp://guest:guest@54.243.177.83:5672 # IP EC2 RabbitMQ
+      # - API_BASE: https://microtasker.my.id
+    depends_on:
+      - task-db
+
+  task-db:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD=root
+      MYSQL_DATABASE=task_db
+      # MYSQL_USER=user
+      # MYSQL_PASSWORD=secret
+    volumes:
+      - task-data:/var/lib/mysql
+
+volumes:
+  task-data:
